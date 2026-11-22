@@ -49,7 +49,7 @@ html,body{margin:0;height:100%;background:#02010a;color:var(--ink);font-family:'
 .arm-r{transform-origin:138px 190px}
 #alien.happy .arm-r{animation:wave .45s ease-in-out infinite alternate}
 @keyframes wave{to{transform:rotate(-55deg)}}
-#bubble{position:absolute;top:-6%;right:-26%;background:#fff;color:#3a1c6b;font-weight:600;font-size:14px;padding:6px 12px;border-radius:14px 14px 14px 2px;opacity:0;transform:scale(.5);transition:.25s;pointer-events:none;white-space:nowrap}
+#bubble{position:absolute;top:-6%;right:-26%;background:#fff;color:#28193e;font-weight:600;font-size:14px;padding:6px 12px;border-radius:14px 14px 14px 2px;opacity:0;transform:scale(.5);transition:.25s;pointer-events:none;white-space:nowrap}
 #bubble.show{opacity:1;transform:scale(1)}
 #ui{position:absolute;left:0;right:0;top:73vh;display:flex;flex-direction:column;align-items:center;gap:8px;z-index:4;opacity:0;transition:opacity 1s;text-align:center;padding:0 16px}
 #ui.show{opacity:1}
@@ -199,7 +199,7 @@ $('awrap').addEventListener('pointerdown',e=>{if(!alien.classList.contains('floa
   alien.classList.remove('squish');void alien.getBoundingClientRect();alien.classList.add('squish');
   bubble.textContent=sayings[Math.floor(Math.random()*sayings.length)];bubble.classList.add('show');clearTimeout(bubble.t);bubble.t=setTimeout(()=>bubble.classList.remove('show'),1400);hearts(e.clientX,e.clientY,6);});
 
-enter.onclick=()=>{intro.classList.add('gone');setTimeout(()=>{intro.style.display='none';$('home').style.display='flex';},800);};
+enter.onclick=()=>{intro.classList.add('gone');setTimeout(()=>{location.href='explore.html';},800);};
 </script>
 </body>
 </html>
