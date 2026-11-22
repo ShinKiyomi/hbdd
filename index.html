@@ -84,6 +84,16 @@ h1{margin:0;font-size:clamp(17px,4.4vw,24px);font-weight:500;min-height:1.5em}
 #bubble.say{top:auto;bottom:100%;margin-bottom:6px;left:50%;right:auto;transform:translateX(-50%) scale(.5);white-space:normal;width:max-content;max-width:min(70vw,260px);text-align:center;font-size:clamp(14px,3.6vw,17px);border-radius:16px;padding:8px 16px}
 #bubble.say.show{transform:translateX(-50%) scale(1)}
 #bubble.say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+#hw{position:relative;display:flex;justify-content:center;align-items:center}
+#hc{position:absolute;left:50%;top:50%;width:min(64vw,220px,36vh);transform:translate(-50%,-46%);overflow:visible;pointer-events:none}
+#hc.on{animation:hb 2.8s ease-in-out 4s infinite}
+@keyframes hb{0%,30%,100%{transform:translate(-50%,-46%) scale(1)}10%{transform:translate(-50%,-46%) scale(1.06)}20%{transform:translate(-50%,-46%) scale(1.02)}}
+#hc .ln{fill:none;stroke:rgba(255,175,215,.8);stroke-width:.3;stroke-dasharray:1.1 .9;opacity:0;animation:show .6s forwards;filter:drop-shadow(0 0 .8px #ff9ecb)}
+#hc .st{fill:#fff;opacity:0;animation:pop .5s forwards,tw 2.4s ease-in-out infinite;filter:drop-shadow(0 0 1.2px #ffc2e0)}
+@keyframes show{to{opacity:1}}@keyframes pop{to{opacity:.95}}@keyframes tw{50%{opacity:.3}}
+#enter i svg{width:18px;height:18px;filter:drop-shadow(0 0 3px rgba(255,255,255,.9));animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.28)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
+#ui.fin .bar,#ui.fin #pct{display:none}
 </style>
 </head>
 <body>
@@ -124,7 +134,7 @@ h1{margin:0;font-size:clamp(17px,4.4vw,24px);font-weight:500;min-height:1.5em}
     </svg></div></div></div>
   <div id="ui">
     <div class="bar"><i id="fill"></i></div><div id="pct">0%</div>
-    <button class="btn" id="enter"><span>Come with me</span><i>→</i></button>
+    <div id="hw"><svg id="hc" viewBox="-20 -15 40 35" aria-hidden="true"></svg><button class="btn" id="enter"><span>Shall We?</span><i><svg viewBox="0 0 24 24"><path d="M12 21.5C12 21.5 3 15.8 3 9.2C3 6.2 5.3 4 8 4C9.700 4 11.200 4.900 12 6.300C12.800 4.900 14.300 4 16 4C18.700 4 21 6.200 21 9.200C21 15.800 12 21.500 12 21.500Z" fill="#fff"/></svg></i></button></div>
   </div>
 </div>
 
@@ -255,9 +265,14 @@ const lines=[[0,"Contacting the mothership…"],[18,"Teaching the alien to smile
 function startLoad(){let p=0;const tm=setInterval(()=>{p=Math.min(100,p+Math.random()*1.8+.5);const v=Math.floor(p);
   fill.style.width=v+'%';pct.textContent=v+'%';intro.style.setProperty('--p',p/100);lights(Math.floor(p/100*7.01));M.tick(p);
   if(p>=100){clearInterval(tm);finish();}},70);}
-function finish(){M.cue('done');greet='Hi '+FRIEND_NAME+', come with me ✨';alien.classList.add('happy');mouth.setAttribute('d','M84 138Q100 162 116 138');$('bubble').textContent=greet;$('bubble').classList.add('say','show');
+function finish(){M.cue('done');$('ui').classList.add('fin');heart();greet=FRIEND_NAME + ' Allow me to lead you through a little universe, thoughtfully envisioned with you in mind';alien.classList.add('happy');mouth.setAttribute('d','M84 138Q100 162 116 138');$('bubble').textContent=greet;$('bubble').classList.add('say','show');
   hearts(innerWidth/2,innerHeight*.5,12);burst(innerWidth/2,innerHeight*.3,30);enter.classList.add('show');}
 
+/* ---------- constellation heart around the button ---------- */
+function heart(){const n=18,p=[];let h='';for(let i=0;i<n;i++){const t=i/n*6.2832;p.push([16*Math.pow(Math.sin(t),3),-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))]);}
+  p.forEach((a,i)=>{const b=p[(i+1)%n];h+=`<line class="ln" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" style="animation-delay:${i*.16}s"/>`;});
+  p.forEach((a,i)=>{h+=`<circle class="st" cx="${a[0]}" cy="${a[1]}" r="${i%3?.55:.9}" style="animation-delay:${i*.16}s,${i*.16+.6}s"/>`;});
+  $('hc').innerHTML=h;$('hc').classList.add('on');}
 /* ---------- play with the alien ---------- */
 const FRIEND_NAME='Adeeba';let greet=null;const sayings=["hehe!","boop!","that tickles","take me to your leader","hi hi hi!","you’re cute"],bubble=$('bubble');
 function hearts(x,y,n){for(let i=0;i<n;i++){const e=document.createElement('span');e.className='heart';e.textContent=i%3?'♥':'✦';
@@ -268,7 +283,7 @@ $('awrap').addEventListener('pointerdown',e=>{if(!alien.classList.contains('floa
   bubble.textContent=sayings[Math.floor(Math.random()*sayings.length)];bubble.classList.add('show');clearTimeout(bubble.t);bubble.t=setTimeout(()=>{if(greet)bubble.textContent=greet;else bubble.classList.remove('show');},1400);hearts(e.clientX,e.clientY,6);});
 
 const NEXT_PAGE='explore.html';   // the page that opens after "Come with me"
-enter.onclick=()=>{M.cue('enter');intro.classList.add('gone');setTimeout(async()=>{let ok=false;try{ok=(await fetch(NEXT_PAGE,{method:'HEAD'})).ok;}catch(e){}
+enter.onclick=()=>{M.cue('enter');hearts(innerWidth/2,innerHeight*.7,22);burst(innerWidth/2,innerHeight*.7,40);intro.classList.add('gone');setTimeout(async()=>{let ok=false;try{ok=(await fetch(NEXT_PAGE,{method:'HEAD'})).ok;}catch(e){}
   if(ok)location.href=NEXT_PAGE;else{intro.style.display='none';$('home').style.display='flex';}},900);};
 </script>
 </body>
