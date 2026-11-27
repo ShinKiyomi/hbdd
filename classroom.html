@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Class Day</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0a14;font-family:'Fredoka',system-ui,sans-serif;color:#fff7ea;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#back{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;color:#fff7ea;text-decoration:none;font-size:14px;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.25);z-index:6}
+#score{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;font-weight:600;padding:6px 14px;border-radius:99px;background:rgba(0,0,0,.4);border:1px solid rgba(255,211,110,.5);color:#ffd36e;z-index:6}
+#hint{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px;opacity:.85;text-shadow:0 1px 8px #000;pointer-events:none;padding:0 14px}
+#alert{position:fixed;top:18%;left:50%;transform:translate(-50%,-20px);padding:10px 22px;border-radius:16px;background:#e5484d;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:6;text-align:center}
+#alert.on{opacity:1;transform:translate(-50%,0);animation:sh .5s infinite}
+@keyframes sh{50%{transform:translate(-50%,0) scale(1.05)}}
+#toast{position:fixed;left:50%;top:28%;transform:translate(-50%,10px);padding:10px 22px;border-radius:99px;background:rgba(255,255,255,.95);color:#2a1740;font-weight:600;opacity:0;transition:.4s;pointer-events:none;white-space:nowrap;z-index:6}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.say{position:fixed;transform:translate(-50%,-100%);max-width:min(72vw,240px);background:#fff;color:#2a1740;font-weight:500;font-size:15px;line-height:1.35;padding:9px 15px;border-radius:16px;box-shadow:0 6px 20px #0006;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;z-index:5}
+.say.on{opacity:1}.say::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
+.tag{position:fixed;transform:translate(-50%,-100%);font-size:12px;font-weight:600;color:#fff;background:rgba(20,30,70,.7);padding:2px 10px;border-radius:99px;pointer-events:none;z-index:4}
+#intro{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:rgba(5,4,12,.7);padding:20px}
+#intro div{max-width:360px;text-align:center;padding:26px 24px;border-radius:24px;background:linear-gradient(145deg,rgba(40,50,110,.9),rgba(12,16,50,.95));border:1px solid rgba(160,200,255,.35)}
+#intro h2{margin:0 0 8px;color:#ffd36e}#intro p{margin:6px 0;opacity:.9;line-height:1.5}
+.go{margin-top:14px;font:600 16px 'Fredoka',system-ui,sans-serif;color:#2a1740;background:linear-gradient(135deg,#8dffc0,#ffd36e);border:0;border-radius:99px;padding:11px 30px;cursor:pointer}
+#quiz{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);width:min(94vw,560px);max-height:62vh;overflow:auto;padding:16px;border-radius:22px;background:linear-gradient(145deg,rgba(40,50,110,.92),rgba(12,16,50,.96));border:1px solid rgba(160,200,255,.35);box-shadow:0 14px 50px #000a;opacity:0;pointer-events:none;transition:.45s;z-index:10}
+#quiz.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+#mq{margin:0 0 10px;font-weight:600;color:#ffd36e;font-size:clamp(15px,3.9vw,18px)}
+#mo{display:grid;gap:8px}
+#mo button{display:flex;gap:10px;align-items:center;text-align:left;font:500 15px 'Fredoka',system-ui,sans-serif;color:#fff7ea;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 12px;cursor:pointer}
+#mo button:hover{background:rgba(255,211,110,.18);border-color:#ffd36e}
+#mo b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#2a1740;background:linear-gradient(135deg,#8dffc0,#ffd36e)}
+#endtalk{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);margin:0;padding:8px 20px;font-size:14px;z-index:8}
+#you{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,10px);padding:8px 18px;border-radius:99px;background:rgba(255,211,110,.95);color:#2a1740;font-weight:600;opacity:0;transition:.3s;pointer-events:none;z-index:11;max-width:92vw;text-align:center}
+#you.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<a id="back" href="explore.html">‹ Back</a><button class="go" id="endtalk" style="display:none">End talk</button><div id="you"></div>
+<div id="quiz"><p id="mq"></p><div id="mo"></div></div>
+<div id="hint">Drag to look around.</div>
+<div id="intro"><div><h2>You are Adeeba ✦</h2><p>You sit in the middle of your two friends. Drag to look around.</p><p>Try looking at your friends…</p><button class="go" id="go">Start</button></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const FRIEND_NAME="Adeeba";
+const $=id=>document.getElementById(id);
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.shadowMap.enabled=true;ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;document.body.prepend(ren.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x1a1a24);
+const cam=new THREE.PerspectiveCamera(62,1,.05,60);
+function fit(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();}addEventListener('resize',fit);fit();
+const Mt=c=>new THREE.MeshStandardMaterial({color:c,roughness:.8,metalness:.05});
+function box(w,h,d,c,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),c.isMaterial?c:Mt(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(rt,rb,h,c,x,y,z,sg=12,p=scene){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,sg),Mt(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+const tex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;};
+
+/* ---------- lights ---------- */
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7a6a,.8));
+const sun=new THREE.DirectionalLight(0xfff0d0,1.1);sun.position.set(-9,7,3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,far:30});scene.add(sun);
+
+/* ---------- classroom ---------- */
+const ft=tex(128,128,g=>{g.fillStyle='#d9d2c3';g.fillRect(0,0,128,128);g.fillStyle='#c4bcab';g.fillRect(0,0,64,64);g.fillRect(64,64,64,64);});ft.wrapS=ft.wrapT=THREE.RepeatWrapping;ft.repeat.set(6,7);
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(12,14),new THREE.MeshStandardMaterial({map:ft,roughness:.6}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+box(12,.1,14,'#f4efe4',0,3.45,0);
+function wall(x,z,ry,len){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;box(len,3.4,.1,'#f1e9d6',0,1.7,0,g);box(len,1.1,.04,'#7fa8d0',0,.55,-.07,g);scene.add(g);}
+wall(0,7.05,0,12);wall(0,-7.05,Math.PI,12);wall(-6.05,0,-Math.PI/2,14);wall(6.05,0,Math.PI/2,14);
+// whiteboard (front wall)
+box(4.3,1.75,.05,'#555',0,2.1,-6.97);
+const bt=tex(512,220,g=>{g.fillStyle='#fbfbf8';g.fillRect(0,0,512,220);g.textAlign='center';g.fillStyle='#2b59c3';g.font='bold 54px "Comic Sans MS",cursive';});
+const bd=new THREE.Mesh(new THREE.PlaneGeometry(4,1.5),new THREE.MeshStandardMaterial({map:bt,roughness:.4}));bd.position.set(0,2.1,-6.93);scene.add(bd);
+box(3.6,.04,.1,'#777',0,1.3,-6.9);
+// almirah: left of whiteboard
+box(2.0,1.15,.6,'#5f7f78',-4.4,.575,-6.65);[-4.733,-4.067].forEach(x=>box(.02,1.0,.02,'#3d5550',x,.575,-6.34));[-4.78,-4.69,-4.11,-4.02].forEach(x=>box(.05,.2,.04,'#ccc',x,.6,-6.33));
+// teacher table exactly below the board, with chair
+box(1.8,.06,.8,'#8b5a2b',0,.78,-5.9);box(1.6,.5,.04,'#6f4521',0,.5,-5.55);[-.82,.82].forEach(x=>[-6.25,-5.55].forEach(z=>cyl(.03,.03,.78,'#4a3320',x,.39,z)));
+
+// two doors on the right wall (near the start and at the end)
+[-4.3,5.4].forEach(z=>{box(.1,2.35,1.15,'#14224f',5.98,1.175,z);box(.05,2.2,.95,'#1b2f6b',5.92,1.1,z);box(.04,.3,.7,'#bfe3ff',5.89,1.8,z);const h=new THREE.Mesh(new THREE.SphereGeometry(.04,10,8),Mt('#d4b24a'));h.position.set(5.86,1.05,z+.35);scene.add(h);});
+// windows on the left wall + tube lights + fans
+[-5,-1.7,1.6,4.9].forEach(z=>{box(.08,1.5,1.8,'#e8e8e8',-5.97,2.1,z);box(.06,1.3,1.6,new THREE.MeshStandardMaterial({color:0xbfe3ff,emissive:0x7fb6e8,emissiveIntensity:.7}),-5.93,2.1,z);});
+const bm=new THREE.MeshStandardMaterial({color:0xfff2c8,emissive:0xffe9a8,emissiveIntensity:1.4});
+function bulb(x,y,z,px,pz){box(.12,.12,.12,'#444',px,y,pz);const b=new THREE.Mesh(new THREE.SphereGeometry(.1,14,10),bm);b.position.set(x,y,z);scene.add(b);}
+[-2.8,.5,3.6].forEach(z=>{bulb(5.78,2.75,z,5.97,z);const l=new THREE.PointLight(0xffe2a8,.55,7);l.position.set(5.5,2.7,z);scene.add(l);});
+[-2.8,2.8].forEach(x=>{bulb(x,2.95,-6.8,x,-6.97);bulb(x,2.95,6.8,x,6.97);});
+const fans=[];[[-2.4,1],[2.4,1]].forEach(([x,z])=>{const g=new THREE.Group();g.position.set(x,3.1,z);cyl(.02,.02,.35,'#999',0,.17,0,8,g);cyl(.1,.1,.06,'#bbb',0,0,0,12,g);for(let i=0;i<3;i++){const a=i*2.094,b=box(.8,.02,.14,'#ddd',Math.cos(a)*.5,0,-Math.sin(a)*.5,g);b.rotation.y=a;}scene.add(g);fans.push(g);});
+// school desks: wooden top + bench, metal legs
+function desk(x,z){box(1.9,.05,.7,'#6e4524',x,.76,z);box(1.8,.03,.5,'#563219',x,.5,z);box(1.9,.05,.34,'#6e4524',x,.45,z+.95);
+  [-.9,.9].forEach(dx=>{[-.3,.3].forEach(dz=>cyl(.022,.022,.76,'#3e4650',x+dx,.38,z+dz,8));[.8,1.1].forEach(dz=>cyl(.022,.022,.45,'#3e4650',x+dx,.22,z+dz,8));});}
+[-3.6,0,3.6].forEach(x=>[-3.4,-1,1.4,3.8].forEach(z=>desk(x,z)));
+
+cam.fov=72;cam.updateProjectionMatrix();
+/* ---------- people ---------- */
+const SK=['#f0c7a0','#e6b48a','#d9a07a','#f5d3b3'],SHIRT=['#2e63c9','#3f7be0','#ffffff','#e6edfa','#2f7a5b','#c9d6f2'],rnd=a=>a[Math.floor(Math.random()*a.length)];
+const dmat=Mt('#fafafa'),hairM=Mt('#1e1410'),folks=[];
+function mkHead(g,y,sk){const hg=new THREE.Group();hg.position.set(0,y,0);g.add(hg);hg.add(new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),sk));
+  const hr=new THREE.Mesh(new THREE.SphereGeometry(.15,16,10,0,6.3,0,1.9),hairM);hr.position.set(0,.01,.01);hr.rotation.x=.25;hg.add(hr);
+  const dp=new THREE.Mesh(new THREE.SphereGeometry(.172,18,12,0,6.3,0,1.75),dmat);dp.position.set(0,.01,.01);dp.rotation.x=.55;hg.add(dp);
+  [-.05,.05].forEach(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.018,6,5),Mt('#111'));e.position.set(x,.02,-.128);hg.add(e);});
+  return{hg,mo:box(.05,.012,.01,'#b5504a',0,-.05,-.138,hg)};}
+function person(x,z,shirt,o={}){const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);const sk=Mt(o.skin||rnd(SK));
+  box(.36,.5,.2,shirt,0,.98,0,g);box(.34,.12,.42,'#1c2a4a',0,.54,-.2,g);const h=mkHead(g,1.4,sk);
+  box(.46,.55,.07,dmat,0,1.07,.13,g);box(.1,.42,.24,dmat,-.21,1.0,-.03,g);box(.1,.42,.24,dmat,.21,1.0,-.03,g);
+  if(!o.lite)[-.2,.2].forEach(sx=>{box(.09,.09,.42,shirt,sx,.92,-.36,g);const hn=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),sk);hn.position.set(sx,.9,-.6);g.add(hn);});
+  const p={g,hg:h.hg,mo:h.mo,ty:0,rt:0,nm:o.name};folks.push(p);return p;}
+const DZ=-3.4;
+[-3.6,0,3.6].forEach(xc=>[-3.4,-1,1.4,3.8].forEach(dz=>[-.62,0,.62].forEach(so=>{if(xc===0&&dz===DZ)return;person(xc+so,dz+.95,rnd(SHIRT),{lite:true});})));
+const eA=person(-.62,DZ+.95,'#2e63c9',{name:'Eman.a',skin:'#f0c7a0'}),eS=person(.62,DZ+.95,'#3f7be0',{name:'Eman.s',skin:'#e6b48a'});
+// Adeeba's own arms, book and pen on the desk (first-person)
+[-.2,.2].forEach(sx=>{box(.09,.09,.44,'#4a7fe0',sx,.9,DZ+.95-.36);const h=new THREE.Mesh(new THREE.SphereGeometry(.045,8,6),Mt('#f0c7a0'));h.position.set(sx,.88,DZ+.95-.6);scene.add(h);});
+box(.5,.012,.36,'#ffffff',0,.81,DZ-.1);box(.012,.012,.16,'#2a4fbf',.12,.825,DZ-.05);
+// Miss (teacher)
+const miss=new THREE.Group();miss.visible=false;scene.add(miss);
+[-.1,.1].forEach(x=>box(.2,.75,.2,'#3a2a55',x,.375,0,miss));box(.5,.78,.28,'#8e5aa8',0,1.13,0,miss);
+const mh=mkHead(miss,1.72,Mt('#f0c7a0'));box(.56,.7,.07,dmat,0,1.35,.15,miss);const T={g:miss,hg:mh.hg,busy:false};
+
+/* ---------- speech bubbles + name tags ---------- */
+const v3=new THREE.Vector3(),bubs=[],tags=[];
+function say(p,txt,ms=3200){let b=p.bub;if(!b){b=p.bub=document.createElement('div');b.className='say';document.body.appendChild(b);bubs.push(p);}b.textContent=txt;b.classList.add('on');clearTimeout(b.k);b.k=setTimeout(()=>b.classList.remove('on'),ms);}
+[eA,eS].forEach(p=>{const t=document.createElement('div');t.className='tag';t.textContent=p.nm;document.body.appendChild(t);p.tag=t;tags.push(p);});
+function place(el,p,dy){p.hg.getWorldPosition(v3);v3.y+=dy;v3.project(cam);const ok=v3.z<1&&Math.abs(v3.x)<1.2&&v3.y>-1.1&&v3.y<1.1;el.style.display=ok?'block':'none';el.style.left=(v3.x*.5+.5)*innerWidth+'px';el.style.top=(-v3.y*.5+.5)*innerHeight+'px';}
+
+/* ---------- looking around ---------- */
+let yaw=0,pit=-.05,down=null,moved=0;const keys={};
+const cv=ren.domElement;cv.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};moved=0;});
+addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;moved+=Math.abs(dx)+Math.abs(dy);yaw+=dx*.005;pit-=dy*.004;down={x:e.clientX,y:e.clientY};});
+addEventListener('pointerup',()=>{down=null;});
+addEventListener('keydown',e=>keys[e.key.toLowerCase()]=1);addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+$('go').onclick=()=>$('intro').style.display='none';
+
+const fwd=new THREE.Vector3();
+/* ---------- Miss is coming! ---------- */
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const tw=(d,f)=>new Promise(r=>{const t0=performance.now();(function s(){const t=Math.min(1,(performance.now()-t0)/(d*1e3));f(ease(t));t<1?requestAnimationFrame(s):r();})();});
+async function walk(x,z,d){const x0=miss.position.x,z0=miss.position.z;miss.rotation.y=Math.atan2(-(x-x0),-(z-z0));await tw(d,e=>{miss.position.x=x0+(x-x0)*e;miss.position.z=z0+(z-z0)*e;miss.position.y=Math.abs(Math.sin(e*d*7))*.04;});}
+const cup=new THREE.Group();cyl(.045,.035,.07,'#ffffff',0,.035,0,16,cup);cyl(.04,.04,.006,'#8a4b24',0,.068,0,16,cup);cyl(.07,.07,.008,'#f0f0f0',0,.004,0,20,cup);cup.visible=false;scene.add(cup);
+
+/* ---------- THE CONVERSATION (Eman.s talks, Adeeba chooses) ----------
+   say = what Eman.s says | opts = Adeeba's choices, go = which line comes next
+   next/wait = continue by itself | showEnd = show the "End talk" button | end = conversation stops
+   To add more talk later, just add new lines here. */
+const TALK={
+ start:{say:'Hey Adeeba… wanna talk?',opts:[{t:'Yes',go:'kaisi'},{t:'No',go:'no'}]},
+ no:{say:'Acha theek hai… jab dil kare, bata dena.',end:1},
+ kaisi:{say:'Kaisi ho?',opts:[{t:'Alhamdulillah',go:'sunao'}]},
+ sunao:{say:'Aur sunao?',opts:[{t:'Kya sunaon?',go:'kuch'}]},
+ kuch:{say:'Kuch bhi…',opts:[{t:'Kuch nahi hai sunane ko',go:'soch'}]},
+ soch:{say:'Acha phir main kuch sochti hoon……',next:'align',wait:2800},
+ align:{say:'Acha batao, wo jo tumne shuru mein alien dekha tha, wo tumhein kaisa laga?',opts:[{t:'Acha tha',go:'sai'},{t:'Bas theek hi tha',go:'sai'},{t:'Itna kuch khaas nahi tha',go:'sai'},{t:'Bohat bura tha',go:'sai'},{t:'Hnn, bohat vo tha',go:'sai'}]},
+ sai:{say:'Acha sai……',next:'btn',wait:2000},
+ btn:{say:'Acha, agar tumhein baat khatam karni ho to is button ko daba dena.',showEnd:1,opts:[{t:'Acha',go:'chai'}]},
+ chai:{say:'Chai piyogi?',opts:[{t:'Nahi, nahi peeni',go:'marzi'}]},
+ marzi:{say:'Acha, tumne nahi peeni, tumhari marzi.',next:'tea',wait:2800},
+ tea:{act:'tea'},
+ q0:{say:'Acha, tumse ab main kuch sawal poochti hoon. Bilkul sach sach jawab dena.',opts:[{t:'Haan',go:'q1'}]},
+ q1:{say:'Tumhara sabse acha dost kaun hai?',opts:[{t:'Eman.s',go:'a1'},{t:'Eman Fatima.s',go:'a1'},{t:'Dono (A aur B)',go:'a1'}]},
+ a1:{say:'Iska jawab toh mujhe pata hi tha, ke main hi sabse achi dost hoon tumhari 😎😎',next:'q2',wait:3600},
+ q2:{say:'Acha, ab agla sawal: duniya ka sabse smart aur intelligent insaan kaun hai?',opts:[{t:'Eman.s',go:'a2'},{t:'Adeeba',go:'a2'}]},
+ a2:{say:'Hnnnn… bilkul sahi jawab.',next:'q3',wait:2800},
+ q3:{say:'Hnnn……',next:'q3b',wait:1800},
+ q3b:{say:'Acha aur batao, kabhi socha tha ke mujh jaise ache insaan se tumhari dosti ho gi……?',opts:[{t:'Nahi',go:'a3'}]},
+ a3:{say:'Hnnn, tum itna acha soch bhi kahan sakti ho 😅😅😅',next:'gift',wait:3400},
+ gift:{say:'Ruko yaar, tumhare liye kuch hai. Main kuch mangwati hoon, ruko zara.',opts:[{t:'Okay',go:'bq'}]},
+ bq:{act:'bouquet'}
+};
+let talking=false,done=false,busy=false,tok=0,sLook=0,sCool=0;
+async function run(id){const n=TALK[id];if(!talking)return;if(n.act==='tea'){await teaScene();return;}if(n.act==='bouquet'){await bouquetScene();return;}
+  const my=tok;say(eS,n.say,6e5);if(n.showEnd)$('endtalk').style.display='block';
+  if(n.end){await sleep(3000);if(my===tok)stopTalk();return;}
+  if(n.next){await sleep(n.wait||2200);if(my===tok&&talking)run(n.next);return;}
+  await sleep(800);if(my!==tok||!talking)return;
+  $('mq').textContent='Your reply, Adeeba ✦';const box=$('mo');box.innerHTML='';
+  n.opts.forEach((o,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+'ABCDE'[i]+'</b><span>'+o.t+'</span>';
+    b.onclick=async()=>{$('quiz').classList.remove('on');const y=$('you');y.textContent='Adeeba: '+o.t;y.classList.add('on');await sleep(1400);y.classList.remove('on');if(my===tok&&talking)run(o.go);};box.appendChild(b);});
+  $('quiz').classList.add('on');}
+function stopTalk(){tok++;talking=false;$('quiz').classList.remove('on');$('endtalk').style.display='none';sCool=7;setTimeout(()=>{if(!talking&&eS.bub)eS.bub.classList.remove('on');},300);}
+$('endtalk').onclick=()=>{stopTalk();say(eS,'Theek hai, baad me baat karte hain ✦',2600);};
+async function teaScene(){busy=true;$('endtalk').style.display='none';miss.visible=true;miss.position.set(5.4,0,-4.3);miss.rotation.y=Math.PI/2;cup.visible=true;cup.position.set(.22,.95,-.28);miss.add(cup);
+  await walk(.75,-4.25,5);miss.rotation.y=Math.PI;await sleep(600);scene.attach(cup);const p0=cup.position.clone();
+  await tw(.9,e=>cup.position.set(p0.x+(.62-p0.x)*e,p0.y+(.79-p0.y)*e+Math.sin(e*3.14)*.12,p0.z+(-3.5-p0.z)*e));
+  say(eS,'Shukriya, Miss!',2800);await sleep(2200);await walk(5.4,-4.3,4);miss.visible=false;busy=false;run('q0');}
+
+/* ---------- bouquet of small flowers (made in code) ---------- */
+scene.add(cam);
+const bq=new THREE.Group();bq.visible=false;scene.add(bq);
+{const pg=new THREE.SphereGeometry(.028,8,6),cg=new THREE.SphereGeometry(.02,8,6),dg=new THREE.SphereGeometry(.008,6,5),yel=Mt('#ffd23f'),grn=Mt('#3f8f4a'),wht=Mt('#ffffff'),cols=['#ffffff','#f1dcff','#ffd9e3','#cfe8ff','#fff2b8','#e3d6ff'].map(Mt);
+  for(let i=0;i<16;i++){const a=i*2.4,r=.012+Math.sqrt(i/16)*.115,y=.35+.07*(1-Math.pow(r/.13,2)),t=r*5,f=new THREE.Group();f.position.set(Math.cos(a)*r,y,Math.sin(a)*r);f.rotation.set(Math.sin(a)*t,0,-Math.cos(a)*t);
+    for(let k=0;k<6;k++){const p=new THREE.Mesh(pg,cols[i%6]);p.position.set(Math.cos(k*1.047)*.034,0,Math.sin(k*1.047)*.034);p.scale.set(1,.45,1);f.add(p);}
+    f.add(new THREE.Mesh(cg,yel));bq.add(f);}
+  for(let i=0;i<34;i++){const d=new THREE.Mesh(dg,wht),a=Math.random()*6.28,r=.03+Math.random()*.11;d.position.set(Math.cos(a)*r,.34+.08*(1-Math.pow(r/.14,2))+Math.random()*.03,Math.sin(a)*r);bq.add(d);}
+  for(let i=0;i<9;i++){const l=new THREE.Mesh(pg,grn),a=i*.7;l.position.set(Math.cos(a)*.13,.36,Math.sin(a)*.13);l.scale.set(1.6,.3,.8);l.rotation.y=-a;bq.add(l);}
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(.15,.03,.34,20,1,true),new THREE.MeshStandardMaterial({color:0xffc7d8,roughness:.7,side:THREE.DoubleSide}));cone.position.y=.17;bq.add(cone);
+  const rb=new THREE.Mesh(new THREE.TorusGeometry(.076,.009,6,20),Mt('#ff8fb5'));rb.rotation.x=Math.PI/2;rb.position.y=.12;bq.add(rb);}
+async function bouquetScene(){busy=true;miss.visible=true;miss.position.set(5.4,0,-4.3);miss.rotation.y=Math.PI/2;bq.visible=true;bq.scale.setScalar(.8);bq.position.set(.22,.95,-.28);bq.rotation.set(0,0,0);miss.add(bq);
+  await walk(.75,-4.25,5);miss.rotation.y=Math.PI;await sleep(500);scene.attach(bq);const p0=bq.position.clone();
+  await tw(1,e=>bq.position.set(p0.x+(.62-p0.x)*e,p0.y+(.98-p0.y)*e+Math.sin(e*3.14)*.1,p0.z+(-3.15-p0.z)*e));   // Miss gives it to Eman.s
+  say(eS,'Thank you, Miss!',2200);await sleep(2000);await walk(5.4,-4.3,4);miss.visible=false;
+  say(eS,'Yeh bouquet tumhare liye hai, Adeeba.',6e5);await sleep(2200);
+  cam.attach(bq);const q0=bq.position.clone(),qa=bq.quaternion.clone(),qb=new THREE.Quaternion().setFromEuler(new THREE.Euler(.5,0,0));   // Eman.s gives it to Adeeba
+  await tw(1.6,e=>{bq.position.set(q0.x*(1-e),q0.y+(-.36-q0.y)*e,q0.z+(-.7-q0.z)*e);bq.quaternion.copy(qa).slerp(qb,e);bq.scale.setScalar(.8+.5*e);});
+  busy=false;done=true;talking=false;tok++;}
+
+/* ---------- friends turn to Adeeba when she looks at them ---------- */
+function looks(dt){const right=yaw>.9&&yaw<2.4,left=yaw<-.9&&yaw>-2.4;
+  if(eS.rt<=0)eS.ty=(talking||right)?Math.PI/2:0;if(eA.rt<=0)eA.ty=left?-Math.PI/2:0;   // Eman.a only looks and smiles, never speaks
+  sCool-=dt;
+  if(right&&!talking&&!busy&&sCool<=0){sLook+=dt;if(sLook>.45){sLook=0;if(done){sCool=8;say(eS,'Baaki baatein baad me karte hain ✦',2800);}else{talking=true;tok++;run('start');}}}else if(!right)sLook=0;
+  eA.mo.scale.x+=((left?2:1)-eA.mo.scale.x)*.1;eS.mo.scale.x+=((right||talking?1.6:1)-eS.mo.scale.x)*.1;}
+
+/* ---------- loop ---------- */
+const clock=new THREE.Clock();
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(.05,clock.getDelta());
+  if(keys.arrowleft||keys.a)yaw-=dt*1.6;if(keys.arrowright||keys.d)yaw+=dt*1.6;if(keys.arrowup)pit+=dt;if(keys.arrowdown)pit-=dt;
+  yaw=Math.max(-2.9,Math.min(2.9,yaw));pit=Math.max(-.7,Math.min(.7,pit));
+  cam.position.set(0,1.38,DZ+.9);fwd.set(Math.sin(yaw)*Math.cos(pit),Math.sin(pit),-Math.cos(yaw)*Math.cos(pit));cam.lookAt(cam.position.clone().add(fwd));
+  fans.forEach(f=>f.rotation.y+=dt*6);
+  folks.forEach(p=>{if(p.rt>0)p.rt-=dt;else if(p!==eA&&p!==eS){if(p.ty!==0)p.ty=0;else if(Math.random()<dt*.12){p.ty=(Math.random()-.5)*1.4;p.rt=1+Math.random()*1.5;}}
+    p.hg.rotation.y+=(p.ty-p.hg.rotation.y)*Math.min(1,dt*7);});
+  mh.hg.rotation.y=Math.sin(performance.now()/900)*.3*(miss.visible?1:0);
+  looks(dt);
+  bubs.forEach(p=>place(p.bub,p,.3));tags.forEach(p=>place(p.tag,p,.22));
+  ren.render(scene,cam);})();
+</script>
+</body>
+</html>

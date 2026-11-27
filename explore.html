@@ -59,6 +59,16 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 #help.show{opacity:1}
 #snd{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:90;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#dfeaff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;padding:0}
 #snd svg{width:20px;height:20px}#snd .sl{display:none}#snd.mut .w{display:none}#snd.mut .sl{display:block}
+#menu{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:rgba(2,4,14,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;padding:20px}
+#menu.on{opacity:1;pointer-events:auto}
+#mbox{width:min(92vw,420px);padding:24px 20px 18px;border-radius:26px;text-align:center;background:linear-gradient(145deg,rgba(24,40,100,.92),rgba(6,12,38,.95));border:1px solid rgba(160,200,255,.35);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(70,120,255,.25);transform:translateY(20px) scale(.96);transition:.4s}
+#menu.on #mbox{transform:none}
+#mtitle{margin:0 0 14px;font-size:24px;font-weight:600;color:var(--gold)}
+#mitems{display:grid;gap:12px}
+.mi{all:unset;box-sizing:border-box;cursor:pointer;padding:16px;border-radius:18px;color:var(--ink);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);transition:.3s;text-align:center}
+.mi:hover{transform:translateY(-3px);border-color:var(--mint);box-shadow:0 10px 30px rgba(90,150,255,.4)}
+.mi span{display:block;font-weight:600;font-size:18px}.mi small{display:block;opacity:.7;margin-top:3px;font-size:13px}
+#mclose{margin-top:14px;font:500 14px 'Fredoka',system-ui,sans-serif;color:var(--ink);background:none;border:0;opacity:.7;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -67,9 +77,9 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 
 <!-- ===== YOUR PAGE CONTENT (placeholders: tell me what to put here) ===== -->
 <main>
-  <div id="title"><h1 id="hello">Welcome</h1><p class="sub">your little corner of the universe</p></div>
+  <div id="title"><h1 id="hello">Welcome</h1><p class="sub">🙂</p></div>
   <div id="grid">
-    <button class="card" id="c1" data-name="Memories" data-href="cake-cutting.html"><b>✦</b><span>Memories</span><small>our moments</small></button>
+    <button class="card" id="c1" data-name="Our Story"><b>✦</b><span>🍰🎂</span><small>cake and class days</small></button>
     <button class="card" id="c2" data-name="Messages"><b>✉</b><span>Messages</span><small>just for you</small></button>
     <button class="card" id="c3" data-name="Gallery"><b>✿</b><span>Gallery</span><small>little pictures</small></button>
     <button class="card" id="c4" data-name="Surprise"><b>★</b><span>Surprise</span><small>save for last</small></button>
@@ -107,6 +117,7 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
   <div style="text-align:center"><button id="skip">Skip the tour</button></div>
 </div>
 <div id="help">Need help? Tap me!</div>
+<div id="menu"><div id="mbox"><h2 id="mtitle"></h2><div id="mitems"></div><button id="mclose">Close</button></div></div>
 <div id="toast"></div>
 
 <script>
@@ -114,7 +125,7 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 const FRIEND_NAME="Adeeba", GUIDE_NAME="Eren";
 /* The tour. target = id of the thing to point at. click:true = she must tap it. Add, remove or edit steps freely. */
 const STEPS=[
- {text:`Hi ${FRIEND_NAME}! I’m ${GUIDE_NAME}. I flew all the way here just to show you around.`},
+ {text:`asslam o alaikum  ${FRIEND_NAME}! I’m ${GUIDE_NAME}.Greetings, Earthling. Even across galaxies, some days are worth travelling for . Well, Eman sent me all the way here to show you around. Shall we begin?.`},
  {target:'#title',text:'This is your little corner of the universe. Everything here was made just for you.'},
  {target:'#grid',text:'These are the doors to everything inside. Let me show you each one.'},
  {target:'#c1',click:true,text:'Let’s start here. Tap the glowing card!'},
@@ -233,7 +244,15 @@ document.querySelectorAll('.card').forEach(cd=>cd.addEventListener('click',()=>{
   const s=STEPS[cur];
   if(tour&&s.click){if('#'+cd.id===s.target){toast(cd.dataset.name+' opens here ✨');M.cue('done');burst(...(r=>[r.left+r.width/2,r.top+r.height/2])(cd.getBoundingClientRect()),24);setTimeout(()=>show(cur+1),1200);}
     else{cd.classList.add('shake');setTimeout(()=>cd.classList.remove('shake'),400);say('Not that one, silly! Tap the glowing card 😄');}}
-  else openCard(cd);}));
+  else if(MENUS[cd.id])openMenu(cd.id);else openCard(cd);}));
+/* ---- cards that open a small menu of pages. Add more pages here ---- */
+const MENUS={c1:{title:'Our Story',items:[{n:'Cake Cutting',d:'Our 3D cake and the candles',h:'cake-cutting.html'},{n:'Classroom',d:'Our class, our friends, our talks',h:'classroom.html'}]}};
+function openMenu(id){const m=MENUS[id],box=$('mitems');$('mtitle').textContent=m.title;box.innerHTML='';
+  m.items.forEach(it=>{const b=document.createElement('button');b.className='mi';b.innerHTML='<span>'+it.n+'</span><small>'+it.d+'</small>';b.onclick=()=>navTo(it);box.appendChild(b);});$('menu').classList.add('on');}
+async function navTo(it){M.cue('enter');burst(innerWidth/2,innerHeight/2,30);let ok=false;try{ok=(await fetch(it.h,{method:'HEAD'})).ok;}catch(e){}
+  if(ok){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#02010a;opacity:0;transition:opacity .7s;z-index:300';document.body.appendChild(o);requestAnimationFrame(()=>o.style.opacity=1);setTimeout(()=>location.href=it.h,750);}
+  else{$('menu').classList.remove('on');toast(it.n+' opens here (page not uploaded yet)');}}
+$('mclose').onclick=()=>$('menu').classList.remove('on');$('menu').onclick=e=>{if(e.target.id==='menu')$('menu').classList.remove('on');};
 async function openCard(cd){const h=cd.dataset.href;if(!h){toast(cd.dataset.name+' will open here (we’ll build it next)');return;}
   M.cue('enter');burst(innerWidth/2,innerHeight/2,30);let ok=false;try{ok=(await fetch(h,{method:'HEAD'})).ok;}catch(e){}
   if(ok){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#02010a;opacity:0;transition:opacity .7s;z-index:200';document.body.appendChild(o);requestAnimationFrame(()=>o.style.opacity=1);setTimeout(()=>location.href=h,750);}
