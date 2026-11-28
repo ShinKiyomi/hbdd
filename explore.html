@@ -53,7 +53,7 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 .b{font:500 15px 'Fredoka',system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 18px;cursor:pointer}
 .b.p{color:#12204a;border:0;font-weight:600;background:linear-gradient(135deg,var(--mint),var(--gold));box-shadow:0 0 18px rgba(141,255,192,.45)}
 #skip{font-size:13px;opacity:.6;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;padding:6px}
-#toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-80px);z-index:170;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.95);color:#12204a;font-weight:600;transition:.5s;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-80px);z-index:170;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.95);color:#12204a;font-weight:600;transition:.5s;pointer-events:none;max-width:90vw;text-align:center}
 #toast.show{transform:translate(-50%,0)}
 #help{position:fixed;max-width:230px;text-align:right;z-index:165;right:14px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#fff;color:#12204a;font-weight:600;font-size:13px;padding:6px 12px;border-radius:14px 14px 2px 14px;opacity:0;transition:.4s;pointer-events:none}
 #help.show{opacity:1}
@@ -84,8 +84,8 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 @keyframes pl{50%{opacity:.35}}
 #sheet{position:absolute;width:min(92vw,520px);max-height:84vh;overflow:auto;padding:26px 24px 20px;border-radius:18px;background:linear-gradient(160deg,#fff8f0,#ffeef7);color:#4a2640;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(30px) scale(.94);transition:.8s;pointer-events:none;line-height:1.7;font-size:clamp(15px,3.9vw,17px)}
 #sheet.on{opacity:1;transform:none;pointer-events:auto}
-#sheet h3{margin:0 0 12px;color:#088cbbe3;font-size:clamp(20px,5.2vw,26px)}
-#ltxt,#lend{white-space:pre-wrap}#lend{font-weight:600;color:#0e1c45db;margin:12px 0 0}
+#sheet h3{margin:0 0 12px;color:#d6336c;font-size:clamp(20px,5.2vw,26px)}
+#ltxt,#lend{white-space:pre-wrap}#lend{font-weight:600;color:#d6336c;margin:12px 0 0}
 #lclose{display:block;margin:16px auto 0;font:500 14px 'Fredoka',system-ui,sans-serif;color:#4a2640;background:none;border:0;opacity:.7;cursor:pointer;text-decoration:underline}
 </style>
 </head>
@@ -157,7 +157,7 @@ const STEPS=[
 ];
 /* ======================================================== */
 const $=id=>document.getElementById(id);
-$('hello').textContent="Welcome, "+FRIEND_NAME;$('who').textContent=GUIDE_NAME;
+$('hello').textContent="Happy Birthday, "+FRIEND_NAME;$('who').textContent=GUIDE_NAME;
 
 /* ---------- background ---------- */
 const cv=$('bg'),c=cv.getContext('2d');let w,h,d,mx=.5,my=.5,sm={x:.5,y:.5},moved=false,lx=0,ly=0,P=[],gals=[];
@@ -261,7 +261,7 @@ next.onclick=()=>cur>=STEPS.length-1?end():show(cur+1);back.onclick=()=>show(Mat
 guide.addEventListener('pointerdown',e=>{alien.classList.remove('squish');void alien.getBoundingClientRect();alien.classList.add('squish');if(!tour)show(0);});
 
 /* cards */
-const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t.k);t.k=setTimeout(()=>t.classList.remove('show'),1800);};
+const toast=(m,ms=1800)=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t.k);t.k=setTimeout(()=>t.classList.remove('show'),ms);};
 document.querySelectorAll('.card').forEach(cd=>cd.addEventListener('click',()=>{
   const s=STEPS[cur];
   if(tour&&s.click){if('#'+cd.id===s.target){M.cue('done');burst(...(r=>[r.left+r.width/2,r.top+r.height/2])(cd.getBoundingClientRect()),24);setTimeout(()=>show(cur+1),700);}
@@ -269,15 +269,16 @@ document.querySelectorAll('.card').forEach(cd=>cd.addEventListener('click',()=>{
   else if(tour){toast('Let Eren finish the tour first ✨');}else if(cd.id==='c2')openLetter();else if(MENUS[cd.id])openMenu(cd.id);else openCard(cd);}));
 /* ---- cards that open a small menu of pages. Add more pages here ---- */
 const MENUS={
- c1:{title:'Cake',hint:'Cake cutting, in Mem Sabah’s room.',items:[{n:'Cake Cutting',d:'Our 3D cake and the candles',h:'cake-cutting.html'}]},
- c3:{title:'Memory',hint:'A normal class day. Do you remember it?',items:[{n:'Classroom',d:'Our class, our friends, our talks',h:'classroom.html'}]}};
+ c1:{title:'Cake',hint:'Cake cutting, in Mem Sabah’s room.',items:[{n:'Cake Cutting',d:'Our 3D cake and the candles',h:'cake-cutting.html',alt:['cake.html']}]},
+ c3:{title:'Memory',hint:'A normal class day. Do you remember it?',items:[{n:'Classroom',d:'Our class, our friends, our talks',h:'classroom.html',alt:['class.html']}]}};
 function openMenu(id,hi){const m=MENUS[id],box=$('mitems');$('mtitle').textContent=m.title;box.innerHTML='';
   m.items.forEach((it,k)=>{const b=document.createElement('button');b.className='mi'+(k===hi?' hi':'');b.innerHTML='<span>'+it.n+'</span><small>'+it.d+'</small>';b.onclick=()=>navTo(it);box.appendChild(b);});
   $('menu').classList.toggle('touring',tour);$('menu').classList.add('on');if(!tour){$('help').textContent=m.hint;$('help').classList.add('show');}}
 function closeMenu(){$('menu').classList.remove('on');if(!tour){$('help').textContent='Need help? Tap me!';}}
-async function navTo(it){M.cue('enter');burst(innerWidth/2,innerHeight/2,30);let ok=false;try{ok=(await fetch(it.h,{method:'HEAD'})).ok;}catch(e){}
-  if(ok){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#02010a;opacity:0;transition:opacity .7s;z-index:300';document.body.appendChild(o);requestAnimationFrame(()=>o.style.opacity=1);setTimeout(()=>location.href=it.h,750);}
-  else{$('menu').classList.remove('on');toast(it.n+' opens here (page not uploaded yet)');}}
+async function navTo(it){M.cue('enter');let found=null;
+  for(const h of [it.h,...(it.alt||[])]){try{const r=await fetch(h,{method:'HEAD'});if(r.ok){found=h;break;}}catch(e){}}
+  if(!found){toast('I can’t find the file “'+it.h+'” on the site. Check that it is uploaded and the name is exactly the same.',5200);return;}
+  burst(innerWidth/2,innerHeight/2,30);const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#02010a;opacity:0;transition:opacity .7s;z-index:300';document.body.appendChild(o);requestAnimationFrame(()=>o.style.opacity=1);setTimeout(()=>location.href=found,750);}
 $('mclose').onclick=closeMenu;$('menu').onclick=e=>{if(e.target.id==='menu'&&!tour)closeMenu();};
 /* ---- the message (letter). The words are kept exactly as written ---- */
 const LETTER={head:"HAPPY BIRTHDAYYY!! 🎀🎂",
