@@ -27,7 +27,7 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 .card b{display:block;font-size:34px;line-height:1;margin-bottom:12px;background:linear-gradient(135deg,var(--mint),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
 .card span{display:block;font-weight:500;font-size:17px}.card small{display:block;opacity:.65;margin-top:4px;font-size:13px}
 #spot{position:fixed;z-index:20;pointer-events:none;border-radius:26px;border:2px solid rgba(170,215,255,.95);opacity:0;transition:all .6s cubic-bezier(.4,0,.2,1);box-shadow:0 0 0 100vmax rgba(1,4,13,.74),0 0 26px 3px rgba(120,180,255,.8)}
-#guide{position:fixed;left:0;top:0;width:var(--gw);z-index:30;cursor:pointer;transform:translate(40vw,22vh);transition:transform 1.1s cubic-bezier(.34,1.35,.5,1);-webkit-tap-highlight-color:transparent}
+#guide{position:fixed;left:0;top:0;width:var(--gw);z-index:160;cursor:pointer;transform:translate(40vw,22vh);transition:transform 1.1s cubic-bezier(.34,1.35,.5,1);-webkit-tap-highlight-color:transparent}
 #guide.dock{width:calc(var(--gw)*.7)}
 #gin{animation:pop 1s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes pop{from{transform:scale(0) rotate(-200deg);opacity:0}}
@@ -42,7 +42,7 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .ant{animation:wig 2.4s ease-in-out infinite}.ant.r{animation-delay:-1.2s}
 @keyframes wig{50%{transform:rotate(9deg)}}
-#dlg{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(94vw,580px);z-index:40;padding:16px 18px 14px;border-radius:24px;
+#dlg{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(94vw,580px);z-index:160;padding:16px 18px 14px;border-radius:24px;
   background:linear-gradient(145deg,rgba(18,32,80,.82),rgba(6,12,38,.88));border:1px solid rgba(160,200,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   box-shadow:0 14px 50px rgba(0,0,0,.6),0 0 40px rgba(70,120,255,.25);transform:translate(-50%,40px);opacity:0;pointer-events:none;transition:.6s}
 #dlg.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
@@ -53,9 +53,9 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 .b{font:500 15px 'Fredoka',system-ui,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:9px 18px;cursor:pointer}
 .b.p{color:#12204a;border:0;font-weight:600;background:linear-gradient(135deg,var(--mint),var(--gold));box-shadow:0 0 18px rgba(141,255,192,.45)}
 #skip{font-size:13px;opacity:.6;background:none;border:0;color:var(--ink);cursor:pointer;text-decoration:underline;padding:6px}
-#toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-80px);z-index:60;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.95);color:#12204a;font-weight:600;transition:.5s;pointer-events:none;white-space:nowrap}
+#toast{position:fixed;left:50%;top:calc(18px + env(safe-area-inset-top,0px));transform:translate(-50%,-80px);z-index:170;padding:10px 20px;border-radius:99px;background:rgba(255,255,255,.95);color:#12204a;font-weight:600;transition:.5s;pointer-events:none;white-space:nowrap}
 #toast.show{transform:translate(-50%,0)}
-#help{position:fixed;z-index:31;right:14px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#fff;color:#12204a;font-weight:600;font-size:13px;padding:6px 12px;border-radius:14px 14px 2px 14px;opacity:0;transition:.4s;pointer-events:none}
+#help{position:fixed;max-width:230px;text-align:right;z-index:165;right:14px;bottom:calc(100px + env(safe-area-inset-bottom,0px));background:#fff;color:#12204a;font-weight:600;font-size:13px;padding:6px 12px;border-radius:14px 14px 2px 14px;opacity:0;transition:.4s;pointer-events:none}
 #help.show{opacity:1}
 #snd{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:90;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#dfeaff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;padding:0}
 #snd svg{width:20px;height:20px}#snd .sl{display:none}#snd.mut .w{display:none}#snd.mut .sl{display:block}
@@ -69,6 +69,24 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 .mi:hover{transform:translateY(-3px);border-color:var(--mint);box-shadow:0 10px 30px rgba(90,150,255,.4)}
 .mi span{display:block;font-weight:600;font-size:18px}.mi small{display:block;opacity:.7;margin-top:3px;font-size:13px}
 #mclose{margin-top:14px;font:500 14px 'Fredoka',system-ui,sans-serif;color:var(--ink);background:none;border:0;opacity:.7;cursor:pointer;text-decoration:underline}
+#menu.touring .mi{pointer-events:none}#menu.touring #mclose{display:none}
+.mi.hi{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,211,110,.6),0 0 26px rgba(255,211,110,.5);transform:scale(1.03)}
+#letter{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;background:rgba(2,4,14,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;padding:16px}
+#letter.on{opacity:1;pointer-events:auto}
+#env{position:relative;width:min(80vw,300px);height:min(54vw,200px);cursor:pointer;transition:transform .6s,opacity .6s;perspective:700px}
+#env .body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(135deg,#f6e6ff,#ffd9ec);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+#env .flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(160deg,#ffe3f1,#e5d1ff);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:3}
+#env.open .flap{transform:rotateX(180deg)}
+#env .seal{position:absolute;left:50%;top:52%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9ecb,#d6336c);z-index:4;display:grid;place-items:center;color:#fff;font-size:16px;transition:opacity .4s}
+#env.open .seal{opacity:0}
+#env.gone{opacity:0;transform:translateY(40px) scale(.9);pointer-events:none}
+#tap{position:absolute;left:0;right:0;bottom:-36px;text-align:center;font-size:14px;animation:pl 1.6s infinite}
+@keyframes pl{50%{opacity:.35}}
+#sheet{position:absolute;width:min(92vw,520px);max-height:84vh;overflow:auto;padding:26px 24px 20px;border-radius:18px;background:linear-gradient(160deg,#fff8f0,#ffeef7);color:#4a2640;box-shadow:0 20px 60px rgba(0,0,0,.6);opacity:0;transform:translateY(30px) scale(.94);transition:.8s;pointer-events:none;line-height:1.7;font-size:clamp(15px,3.9vw,17px)}
+#sheet.on{opacity:1;transform:none;pointer-events:auto}
+#sheet h3{margin:0 0 12px;color:#088cbbe3;font-size:clamp(20px,5.2vw,26px)}
+#ltxt,#lend{white-space:pre-wrap}#lend{font-weight:600;color:#0e1c45db;margin:12px 0 0}
+#lclose{display:block;margin:16px auto 0;font:500 14px 'Fredoka',system-ui,sans-serif;color:#4a2640;background:none;border:0;opacity:.7;cursor:pointer;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -79,9 +97,9 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 <main>
   <div id="title"><h1 id="hello">Welcome</h1><p class="sub">🙂</p></div>
   <div id="grid">
-    <button class="card" id="c1" data-name="Our Story"><b>✦</b><span>🍰🎂</span><small>cake and class days</small></button>
+    <button class="card" id="c1" data-name="Cake"><b>✦</b><span>Cake</span><small>cake cutting</small></button>
     <button class="card" id="c2" data-name="Messages"><b>✉</b><span>Messages</span><small>just for you</small></button>
-    <button class="card" id="c3" data-name="Gallery"><b>✿</b><span>Gallery</span><small>little pictures</small></button>
+    <button class="card" id="c3" data-name="Memory"><b>✿</b><span>Memory</span><small>our class days</small></button>
     <button class="card" id="c4" data-name="Surprise"><b>★</b><span>Surprise</span><small>save for last</small></button>
   </div>
 </main>
@@ -118,6 +136,7 @@ h1{margin:0;font-size:clamp(26px,6vw,44px);font-weight:600;background:linear-gra
 </div>
 <div id="help">Need help? Tap me!</div>
 <div id="menu"><div id="mbox"><h2 id="mtitle"></h2><div id="mitems"></div><button id="mclose">Close</button></div></div>
+<div id="letter"><div id="env"><div class="body"></div><div class="flap"></div><div class="seal">♥</div><div id="tap">Tap to open</div></div><div id="sheet"><h3 id="lhead"></h3><div id="ltxt"></div><p id="lend"></p><button id="lclose">Close</button></div></div>
 <div id="toast"></div>
 
 <script>
@@ -129,8 +148,10 @@ const STEPS=[
  {target:'#title',text:'Everything here was made just for you.'},
  {target:'#grid',text:'These are the doors to everything inside. Let me show you each one.'},
  {target:'#c1',click:true,text:'Let’s start here. Tap the glowing card!'},
+ {menu:'c1',hi:0,text:'This one is Cake Cutting. There was a cake cutting in your class, in Mem Sabah’s room at school. Do you remember?'},
  {target:'#c2',text:'Here you’ll find messages, written just for you.'},
- {target:'#c3',text:'And this is the gallery, full of tiny happy moments.'},
+ {target:'#c3',click:true,text:'And this card is Memory. Tap it!'},
+ {menu:'c3',hi:0,text:'And this one is a normal class day. Just a regular day in class. Do you remember it? You will, once you see it.'},
  {target:'#c4',text:'This last one is a surprise. Maybe save it for the end ✨'},
  {text:'That’s the whole tour! Tap me anytime if you need help. I’ll be right here.'}
 ];
@@ -224,13 +245,14 @@ function say(t){clearInterval(typing);clearInterval(talk);txt.textContent='';let
 function targetEl(){const s=STEPS[cur];return s.target?document.querySelector(s.target):null;}
 function fit(){const el=targetEl(),gw=guide.offsetWidth,gh=guide.offsetHeight,W=innerWidth,H=innerHeight,dl=dlg.offsetHeight+22;let x,y;
   if(!tour){x=W-gw-10;y=H-gh-14;}
+  else if(STEPS[cur].menu){const r=$('mbox').getBoundingClientRect();spot.style.opacity=0;x=W/2-gw/2;y=Math.max(8,r.top-gh-14);}
   else if(!el){x=W/2-gw/2;y=Math.max(8,(H-dl)/2-gh/2);spot.style.opacity=0;}
   else{const r=el.getBoundingClientRect(),p=10;Object.assign(spot.style,{opacity:1,left:r.left-p+'px',top:r.top-p+'px',width:r.width+2*p+'px',height:r.height+2*p+'px'});
     if(W>700){y=r.top+r.height/2-gh/2;x=r.left-gw-24>=8?r.left-gw-24:r.right+24;if(x+gw>W-8){x=r.left+r.width/2-gw/2;y=r.top-gh-14;}}
     else{x=r.left+r.width/2-gw/2;y=r.top-gh-12;if(y<8)y=r.bottom+14;}}
   x=Math.max(8,Math.min(W-gw-8,x));y=Math.max(8,Math.min(H-(tour?dl:0)-gh,y));guide.style.transform=`translate(${x}px,${y}px)`;}
-function show(n){cur=n;const s=STEPS[n],el=targetEl();M.cue('blip');tour=true;dlg.classList.add('show');$('help').classList.remove('show');guide.classList.remove('dock');
-  if(el)el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(fit,el?500:30);
+function show(n){cur=n;const s=STEPS[n],el=targetEl();M.cue('blip');tour=true;if(s.menu)openMenu(s.menu,s.hi);else closeMenu();dlg.classList.add('show');$('help').classList.remove('show');guide.classList.remove('dock');
+  if(el)el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(fit,(el||s.menu)?500:30);
   say(s.text);[...dots.children].forEach((e,i)=>e.classList.toggle('on',i===n));
   back.style.visibility=n?'visible':'hidden';next.style.display=s.click?'none':'';next.textContent=n===STEPS.length-1?'Finish ✓':'Next ›';}
 function end(){M.cue('enter');try{sessionStorage.setItem('tourDone','1');}catch(e){}tour=false;dlg.classList.remove('show');spot.style.opacity=0;guide.classList.add('dock');fit();setTimeout(()=>$('help').classList.add('show'),900);burst(innerWidth/2,innerHeight/2,26);}
@@ -242,17 +264,29 @@ guide.addEventListener('pointerdown',e=>{alien.classList.remove('squish');void a
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t.k);t.k=setTimeout(()=>t.classList.remove('show'),1800);};
 document.querySelectorAll('.card').forEach(cd=>cd.addEventListener('click',()=>{
   const s=STEPS[cur];
-  if(tour&&s.click){if('#'+cd.id===s.target){toast(cd.dataset.name+' opens here ✨');M.cue('done');burst(...(r=>[r.left+r.width/2,r.top+r.height/2])(cd.getBoundingClientRect()),24);setTimeout(()=>show(cur+1),1200);}
+  if(tour&&s.click){if('#'+cd.id===s.target){M.cue('done');burst(...(r=>[r.left+r.width/2,r.top+r.height/2])(cd.getBoundingClientRect()),24);setTimeout(()=>show(cur+1),700);}
     else{cd.classList.add('shake');setTimeout(()=>cd.classList.remove('shake'),400);say('Not that one, silly! Tap the glowing card 😄');}}
-  else if(MENUS[cd.id])openMenu(cd.id);else openCard(cd);}));
+  else if(tour){toast('Let Eren finish the tour first ✨');}else if(cd.id==='c2')openLetter();else if(MENUS[cd.id])openMenu(cd.id);else openCard(cd);}));
 /* ---- cards that open a small menu of pages. Add more pages here ---- */
-const MENUS={c1:{title:'Our Story',items:[{n:'Cake Cutting',d:'Our 3D cake and the candles',h:'cake-cutting.html'},{n:'Classroom',d:'Our class, our friends, our talks',h:'classroom.html'}]}};
-function openMenu(id){const m=MENUS[id],box=$('mitems');$('mtitle').textContent=m.title;box.innerHTML='';
-  m.items.forEach(it=>{const b=document.createElement('button');b.className='mi';b.innerHTML='<span>'+it.n+'</span><small>'+it.d+'</small>';b.onclick=()=>navTo(it);box.appendChild(b);});$('menu').classList.add('on');}
+const MENUS={
+ c1:{title:'Cake',hint:'Cake cutting, in Mem Sabah’s room.',items:[{n:'Cake Cutting',d:'Our 3D cake and the candles',h:'cake-cutting.html'}]},
+ c3:{title:'Memory',hint:'A normal class day. Do you remember it?',items:[{n:'Classroom',d:'Our class, our friends, our talks',h:'classroom.html'}]}};
+function openMenu(id,hi){const m=MENUS[id],box=$('mitems');$('mtitle').textContent=m.title;box.innerHTML='';
+  m.items.forEach((it,k)=>{const b=document.createElement('button');b.className='mi'+(k===hi?' hi':'');b.innerHTML='<span>'+it.n+'</span><small>'+it.d+'</small>';b.onclick=()=>navTo(it);box.appendChild(b);});
+  $('menu').classList.toggle('touring',tour);$('menu').classList.add('on');if(!tour){$('help').textContent=m.hint;$('help').classList.add('show');}}
+function closeMenu(){$('menu').classList.remove('on');if(!tour){$('help').textContent='Need help? Tap me!';}}
 async function navTo(it){M.cue('enter');burst(innerWidth/2,innerHeight/2,30);let ok=false;try{ok=(await fetch(it.h,{method:'HEAD'})).ok;}catch(e){}
   if(ok){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#02010a;opacity:0;transition:opacity .7s;z-index:300';document.body.appendChild(o);requestAnimationFrame(()=>o.style.opacity=1);setTimeout(()=>location.href=it.h,750);}
   else{$('menu').classList.remove('on');toast(it.n+' opens here (page not uploaded yet)');}}
-$('mclose').onclick=()=>$('menu').classList.remove('on');$('menu').onclick=e=>{if(e.target.id==='menu')$('menu').classList.remove('on');};
+$('mclose').onclick=closeMenu;$('menu').onclick=e=>{if(e.target.id==='menu'&&!tour)closeMenu();};
+/* ---- the message (letter). The words are kept exactly as written ---- */
+const LETTER={head:"HAPPY BIRTHDAYYY!! 🎀🎂",
+ body:"Okay so listen, I've been sitting here for HOURS soch rahi hoon ke kya likhun is paragraph me  or ab mara dimag kharab ho raha ha soach soach ka .......... mare dimag ma aya tu bohat kuch tha lakin vo sab hi mujha fazool lag raha tha ... khair yr ab ma kya hi likhun wase tumari birthday ma kafi time ha mutlab itna bhi time nahi ha lakin ha thora sa time tu shayad ma kuch na kuch soach hi lun gi or agar mujha kuch na mila likhne ka lia tu is para graph ko ma asae chor dun gi 🙂😭 🤧 ",
+ end:"HAPPY BIRTHDAY AGAIN!! You're the best, even if I can't find the words! 😭❤️"};
+function openLetter(){$('lhead').textContent=LETTER.head;$('ltxt').textContent=LETTER.body;$('lend').textContent=LETTER.end;$('env').className='';$('sheet').classList.remove('on');$('letter').classList.add('on');M.cue('enter');}
+$('env').onclick=()=>{const e=$('env');if(e.classList.contains('open'))return;e.classList.add('open');M.cue('done');setTimeout(()=>{e.classList.add('gone');$('sheet').classList.add('on');burst(innerWidth/2,innerHeight/2,26);},1000);};
+function closeLetter(){$('letter').classList.remove('on');}
+$('lclose').onclick=closeLetter;$('letter').onclick=e=>{if(e.target.id==='letter')closeLetter();};
 async function openCard(cd){const h=cd.dataset.href;if(!h){toast(cd.dataset.name+' will open here (we’ll build it next)');return;}
   M.cue('enter');burst(innerWidth/2,innerHeight/2,30);let ok=false;try{ok=(await fetch(h,{method:'HEAD'})).ok;}catch(e){}
   if(ok){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#02010a;opacity:0;transition:opacity .7s;z-index:200';document.body.appendChild(o);requestAnimationFrame(()=>o.style.opacity=1);setTimeout(()=>location.href=h,750);}
