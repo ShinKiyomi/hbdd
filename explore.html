@@ -285,9 +285,8 @@ const LETTER={head:"HAPPY BIRTHDAYYY!! 🎀🎂",
  body:"Okay so listen, I've been sitting here for HOURS soch rahi hoon ke kya likhun is paragraph me  or ab mara dimag kharab ho raha ha soach soach ka .......... mare dimag ma aya tu bohat kuch tha lakin vo sab hi mujha fazool lag raha tha ... khair yr ab ma kya hi likhun  🙂😭 🤧 ",
  end:"HAPPY BIRTHDAY AGAIN!! You're the best, even if I can't find the words! 😭❤️ and one more thing i always wanted to tell you tha if i was a cockroach , i would always fly towards you 👀"};
 function openLetter(){$('lhead').textContent=LETTER.head;$('ltxt').textContent=LETTER.body;$('lend').textContent=LETTER.end;$('env').className='';$('sheet').classList.remove('on');$('letter').classList.add('on');M.cue('enter');}
-const SURPRISE={head:"A LITTLE NOTE FROM THE STARS ✨",
-  body:"Some people make ordinary days feel special just by being part of them. This tiny corner of the universe is a reminder of the laughs, little moments, and memories worth keeping. No big speech — just a little reminder that you matter, and I hope this new year brings you countless reasons to smile.",
-  end:"Keep shining, Adeeba. Your next chapter is waiting. 💫"};
+const SURPRISE={head:" ✨",
+  body:"💫Actually, this is just an additional card. The layout felt a little incomplete without it, so I added it to maintain the overall aesthetic. Maybe I'll find a use for it in the future. For now, it's just here to complete the look. ✨"};
 function openSurprise(){$('lhead').textContent=SURPRISE.head;$('ltxt').textContent=SURPRISE.body;$('lend').textContent=SURPRISE.end;$('env').className='';$('sheet').classList.remove('on');$('letter').classList.add('on');M.cue('galaxy');}
 $('env').onclick=()=>{const e=$('env');if(e.classList.contains('open'))return;e.classList.add('open');M.cue('done');setTimeout(()=>{e.classList.add('gone');$('sheet').classList.add('on');burst(innerWidth/2,innerHeight/2,26);},1000);};
 function closeLetter(){$('letter').classList.remove('on');}
